@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Da Voz ao Master — Pedro Ruivón</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0c0a08;
+    --ink-2:#15110d;
+    --cream:#f3e9d8;
+    --cream-dim:#c9bca6;
+    --amber:#e87a2c;
+    --amber-bright:#f7a14b;
+    --terra:#bf3d1a;
+    --gold:#d9a441;
+    --line:rgba(243,233,216,.14);
+    --serif:"Fraunces",Georgia,serif;
+    --read:"Newsreader",Georgia,serif;
+    --mono:"DM Mono",ui-monospace,monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--ink);
+    color:var(--cream);
+    font-family:var(--read);
+    font-size:18px;
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* film grain overlay */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  ::selection{background:var(--amber);color:var(--ink)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px}
+  .mono{font-family:var(--mono);font-size:.72rem;letter-spacing:.22em;text-transform:uppercase}
+  .amber{color:var(--amber-bright)}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:20px 32px;backdrop-filter:blur(8px);
+    background:linear-gradient(180deg,rgba(12,10,8,.85),rgba(12,10,8,0));
+    border-bottom:1px solid transparent;transition:border-color .4s,background .4s}
+  .topbar.scrolled{background:rgba(12,10,8,.92);border-bottom:1px solid var(--line)}
+  .brand{font-family:var(--serif);font-weight:600;font-size:1.1rem;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 rgba(232,122,44,.6);animation:rec 2s infinite}
+  @keyframes rec{0%{box-shadow:0 0 0 0 rgba(232,122,44,.55)}70%{box-shadow:0 0 0 12px rgba(232,122,44,0)}100%{box-shadow:0 0 0 0 rgba(232,122,44,0)}}
+  .nav-cta{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;
+    border:1px solid var(--line);color:var(--cream);padding:10px 18px;border-radius:40px;text-decoration:none;transition:.3s}
+  .nav-cta:hover{background:var(--amber);color:var(--ink);border-color:var(--amber)}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+    padding:140px 0 80px;overflow:hidden}
+  .hero-glow{position:absolute;top:-20%;right:-10%;width:70vw;height:70vw;z-index:0;
+    background:radial-gradient(circle at 50% 50%,rgba(232,122,44,.22),rgba(191,61,26,.10) 40%,transparent 68%);
+    filter:blur(20px)}
+  .hero .wrap{position:relative;z-index:2}
+  .hero-kicker{display:flex;align-items:center;gap:14px;color:var(--amber-bright);margin-bottom:28px}
+  .hero-kicker .rule{height:1px;width:54px;background:var(--amber)}
+  .hero h1{font-family:var(--serif);font-weight:300;line-height:.92;letter-spacing:-.02em;
+    font-size:clamp(3.4rem,11vw,9rem);margin-bottom:30px}
+  .hero h1 em{font-style:italic;font-weight:500;color:var(--amber-bright)}
+  .hero h1 .master{display:block;font-weight:600}
+  .hero-sub{font-family:var(--read);font-size:clamp(1.05rem,2.1vw,1.4rem);max-width:560px;color:var(--cream-dim);margin-bottom:40px}
+  .hero-sub b{color:var(--cream);font-weight:600}
+  .hero-actions{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  .btn{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
+    text-decoration:none;padding:17px 30px;border-radius:48px;display:inline-flex;align-items:center;gap:10px;transition:.3s;cursor:pointer;border:1px solid transparent}
+  .btn-primary{background:var(--amber);color:var(--ink);font-weight:500}
+  .btn-primary:hover{background:var(--amber-bright);transform:translateY(-2px);box-shadow:0 14px 40px -10px rgba(232,122,44,.6)}
+  .btn-ghost{border-color:var(--line);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--cream)}
+  .hero-meta{display:flex;gap:34px;margin-top:60px;flex-wrap:wrap}
+  .hero-meta .m{display:flex;flex-direction:column;gap:4px}
+  .hero-meta .m .n{font-family:var(--serif);font-size:1.8rem;font-weight:600;color:var(--cream)}
+  .hero-meta .m .l{font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--cream-dim)}
+
+  /* waveform */
+  .wave{position:absolute;bottom:0;left:0;right:0;height:120px;display:flex;align-items:flex-end;gap:4px;padding:0 32px;z-index:1;opacity:.5}
+  .wave span{flex:1;background:linear-gradient(180deg,var(--amber),var(--terra));border-radius:3px 3px 0 0;animation:eq 1.4s ease-in-out infinite}
+  @keyframes eq{0%,100%{height:8%}50%{height:var(--h,60%)}}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- section frame ---------- */
+  section{position:relative;padding:110px 0;border-top:1px solid var(--line)}
+  .sec-label{font-family:var(--mono);font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;color:var(--amber-bright);margin-bottom:22px;display:flex;align-items:center;gap:12px}
+  .sec-label::before{content:"";width:30px;height:1px;background:var(--amber)}
+  .sec-h{font-family:var(--serif);font-weight:300;font-size:clamp(2.1rem,5vw,3.6rem);line-height:1.04;letter-spacing:-.02em;max-width:760px}
+  .sec-h em{font-style:italic;color:var(--amber-bright)}
+
+  /* ---------- problem ---------- */
+  .problem .big{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,4.4vw,3.1rem);line-height:1.16;max-width:880px;letter-spacing:-.01em}
+  .problem .big b{font-weight:600;color:var(--amber-bright);font-style:normal}
+  .problem .small{margin-top:30px;max-width:560px;color:var(--cream-dim);font-size:1.12rem}
+
+  /* ---------- pitch strip ---------- */
+  .pitch{background:var(--ink-2)}
+  .pitch-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:center;margin-top:50px}
+  .numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+  .numbers .num{aspect-ratio:1;border-radius:14px;background:rgba(243,233,216,.04);border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:600;font-size:1.7rem;color:var(--cream-dim);transition:.4s}
+  .numbers .num.hit{background:var(--amber);color:var(--ink);border-color:var(--amber);box-shadow:0 10px 30px -12px rgba(232,122,44,.7)}
+  .pitch-copy p{color:var(--cream-dim);margin-bottom:18px}
+  .pitch-copy .quote{font-family:var(--serif);font-style:italic;font-size:1.5rem;color:var(--cream);line-height:1.3;margin-bottom:18px}
+  .stat-pill{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+    border:1px solid var(--amber);color:var(--amber-bright);padding:9px 16px;border-radius:40px}
+
+  /* ---------- modules ---------- */
+  .mods{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin-top:54px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  .mod{background:var(--ink);padding:38px 34px;position:relative;transition:.4s}
+  .mod:hover{background:var(--ink-2)}
+  .mod .idx{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;color:var(--amber-bright);margin-bottom:18px}
+  .mod h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;margin-bottom:12px;letter-spacing:-.01em}
+  .mod p{color:var(--cream-dim);font-size:1rem;line-height:1.55}
+  .mod.feat{background:linear-gradient(150deg,rgba(232,122,44,.14),rgba(191,61,26,.05));}
+  .mod.feat .tag{position:absolute;top:34px;right:30px;font-family:var(--mono);font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--gold);padding:5px 10px;border-radius:30px}
+
+  /* ---------- voices ---------- */
+  .voices{background:var(--ink-2)}
+  .voice-stack{display:flex;flex-direction:column;gap:14px;margin-top:50px;max-width:720px}
+  .voice{display:flex;align-items:center;gap:22px;padding:22px 26px;border-radius:12px;border:1px solid var(--line);background:rgba(243,233,216,.02);transition:.4s}
+  .voice:hover{border-color:var(--amber);transform:translateX(8px)}
+  .voice .part{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber-bright);width:84px;flex-shrink:0}
+  .voice .vbar{flex:1;height:34px;display:flex;align-items:center;gap:3px}
+  .voice .vbar i{width:3px;background:var(--amber);border-radius:2px;display:block;opacity:.55}
+  .voice .desc{font-family:var(--read);color:var(--cream-dim);font-size:.98rem;width:240px;flex-shrink:0}
+  .voices .note{margin-top:34px;font-family:var(--read);font-style:italic;color:var(--cream-dim);max-width:600px}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:64px;align-items:center;margin-top:40px}
+  .portrait{aspect-ratio:4/5;border-radius:18px;position:relative;overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(160deg,#1c1510,#0c0a08);display:flex;align-items:flex-end;padding:30px}
+  .portrait::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 20%,rgba(232,122,44,.3),transparent 60%)}
+  .portrait .pmono{position:relative;font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cream-dim)}
+  .portrait .big-r{position:absolute;top:-4%;right:6%;font-family:var(--serif);font-weight:300;font-size:18rem;line-height:1;color:rgba(243,233,216,.05);font-style:italic}
+  .about-copy h2{font-family:var(--serif);font-weight:300;font-size:clamp(1.9rem,4.2vw,2.9rem);line-height:1.08;margin-bottom:24px;letter-spacing:-.02em}
+  .about-copy h2 em{font-style:italic;color:var(--amber-bright)}
+  .about-copy p{color:var(--cream-dim);margin-bottom:18px}
+  .about-copy .creds{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+  .about-copy .creds span{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line);padding:8px 14px;border-radius:30px;color:var(--cream-dim)}
+
+  /* ---------- final cta ---------- */
+  .final{text-align:center;position:relative;overflow:hidden;border-top:1px solid var(--line)}
+  .final-glow{position:absolute;bottom:-40%;left:50%;transform:translateX(-50%);width:90vw;height:60vw;
+    background:radial-gradient(circle at 50% 50%,rgba(232,122,44,.18),transparent 62%);filter:blur(10px);z-index:0}
+  .final .wrap{position:relative;z-index:2}
+  .final h2{font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,6.5vw,5rem);line-height:.98;letter-spacing:-.02em;margin-bottom:26px}
+  .final h2 em{font-style:italic;color:var(--amber-bright);font-weight:500}
+  .final p{color:var(--cream-dim);max-width:520px;margin:0 auto 40px;font-size:1.15rem}
+  .form{display:flex;gap:12px;max-width:520px;margin:0 auto;flex-wrap:wrap;justify-content:center}
+  .form input{flex:1;min-width:240px;background:rgba(243,233,216,.05);border:1px solid var(--line);border-radius:48px;
+    padding:17px 24px;color:var(--cream);font-family:var(--read);font-size:1rem;outline:none;transition:.3s}
+  .form input:focus{border-color:var(--amber)}
+  .form input::placeholder{color:var(--cream-dim)}
+  .micro{margin-top:22px;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cream-dim)}
+
+  footer{border-top:1px solid var(--line);padding:40px 0;text-align:center}
+  footer .f{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px}
+  footer .mono{color:var(--cream-dim)}
+  footer a{color:var(--amber-bright);text-decoration:none}
+
+  @media(max-width:860px){
+    .pitch-grid,.about-grid{grid-template-columns:1fr;gap:40px}
+    .mods{grid-template-columns:1fr}
+    .voice .desc{display:none}
+    .portrait .big-r{font-size:11rem}
+    .hero-meta{gap:24px}
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar" id="topbar">
+  <div class="brand"><span class="dot"></span> Pedro Ruivón</div>
+  <a href="#lista" class="nav-cta">Entrar na lista</a>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-glow"></div>
+  <div class="wrap">
+    <div class="hero-kicker mono"><span class="rule"></span> Curso · Canto · Arranjo · Produção</div>
+    <h1>Da <em>Voz</em><br>ao <span class="master">Master.</span></h1>
+    <p class="hero-sub">Você já canta. Já grava em casa. Mas o resultado ainda <b>denuncia que é caseiro</b>. Esse curso fecha a cadeia inteira — da primeira nota afinada ao arquivo masterizado pronto pra tocar em qualquer lugar.</p>
+    <div class="hero-actions">
+      <a href="#lista" class="btn btn-primary">Quero entrar na turma →</a>
+      <a href="#metodo" class="btn btn-ghost">Ver o método</a>
+    </div>
+    <div class="hero-meta">
+      <div class="m"><span class="n">6+1</span><span class="l">Módulos</span></div>
+      <div class="m"><span class="n">Voz + Mix</span><span class="l">Cadeia completa</span></div>
+      <div class="m"><span class="n">PT / EN</span><span class="l">Bilíngue</span></div>
+      <div class="m"><span class="n">Pra quem<br>já mexe</span><span class="l">Nível intermediário+</span></div>
+    </div>
+  </div>
+  <div class="wave" id="wave"></div>
+</header>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="wrap reveal">
+    <div class="sec-label">O diagnóstico</div>
+    <p class="big">A maioria não tem problema de voz.<br>Tem problema de <b>captação, arranjo e mix</b>.</p>
+    <p class="small">Você canta bem e sabe que canta. Mas quando ouve a gravação de volta, soa amador e você não sabe dizer por quê. Não é o seu talento. É a cadeia entre a sua boca e o seu HD. E ela tem conserto.</p>
+  </div>
+</section>
+
+<!-- PERFECT PITCH -->
+<section class="pitch">
+  <div class="wrap reveal">
+    <div class="sec-label">A base de tudo: o ouvido</div>
+    <h2 class="sec-h">Afinar não é dom.<br><em>É músculo que se treina.</em></h2>
+    <div class="pitch-grid">
+      <div class="numbers" id="numbers">
+        <div class="num">1</div><div class="num">2</div><div class="num">3</div><div class="num">4</div><div class="num">5</div>
+        <div class="num">6</div><div class="num">7</div><div class="num">8</div><div class="num">9</div><div class="num">10</div>
+      </div>
+      <div class="pitch-copy">
+        <p class="quote">"Centenas de horas ouvindo Beatles viraram método."</p>
+        <p>O treino de ouvido que faz você acertar o tom de cabeça — o mesmo desafio que parou o feed e fez milhares de pessoas tentarem junto — aqui vira a fundação do curso. Antes de qualquer plugin, a sua referência interna.</p>
+        <span class="stat-pill">● Formato validado com o público</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section id="metodo">
+  <div class="wrap reveal">
+    <div class="sec-label">O método</div>
+    <h2 class="sec-h">Sete passos da ideia <em>ao master</em>.</h2>
+    <div class="mods">
+      <div class="mod"><div class="idx">M1</div><h3>A voz como instrumento</h3><p>Aquecimento e saúde vocal pra quem grava muito, afinação e tempo de verdade, escolha de tom e interpretação que sobrevive ao playback.</p></div>
+      <div class="mod"><div class="idx">M2</div><h3>Captação que já nasce certa</h3><p>Cadeia de sinal sem mito, tratamento acústico de quarto real com pouca grana, técnica de microfone por timbre e takes editáveis desde a fonte.</p></div>
+      <div class="mod feat"><span class="tag">A assinatura</span><div class="idx">M3</div><h3>Arranjo Vocal: empilhando vozes</h3><p>A anatomia de uma segunda voz, harmonia a quatro vozes na prática (SATB com loop no Ableton), backing vocals que preenchem sem embolar e como recriar a harmonia de um hit.</p></div>
+      <div class="mod"><div class="idx">M4</div><h3>Edição vocal profissional</h3><p>Comping e montagem do take perfeito, correção de afinação transparente, timing, respiração e o que você NÃO deve consertar.</p></div>
+      <div class="mod"><div class="idx">M5</div><h3>Mixagem com a voz no comando</h3><p>Ordem de decisões na mix, EQ e compressão que traduz emoção, reverb e delay como espaço e como encaixar a voz no beat.</p></div>
+      <div class="mod"><div class="idx">M6</div><h3>Masterização pra lançar</h3><p>Loudness pra streaming sem destruir a dinâmica, referência A/B, formatos certos por plataforma e o checklist que reprova uma master.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOICES / DIFFERENTIATOR -->
+<section class="voices">
+  <div class="wrap reveal">
+    <div class="sec-label">O que ninguém mais ensina assim</div>
+    <h2 class="sec-h">A mágica mora na <em>segunda voz</em>.</h2>
+    <div class="voice-stack" id="voiceStack">
+      <div class="voice"><span class="part">Soprano</span><span class="vbar"></span><span class="desc">a linha que arrepia a nuca</span></div>
+      <div class="voice"><span class="part">Contralto</span><span class="vbar"></span><span class="desc">o corpo que ninguém percebe</span></div>
+      <div class="voice"><span class="part">Tenor</span><span class="vbar"></span><span class="desc">onde o John sobe e o Paul desce</span></div>
+      <div class="voice"><span class="part">Baixo</span><span class="vbar"></span><span class="desc">o chão da harmonia</span></div>
+    </div>
+    <p class="note">Não é só cantar afinado. É arranjar e produzir a própria voz em camadas — de Hey Jude a Fleetwood Mac, de Baden Powell ao seu próprio refrão. O diferencial que separa um cantor de um produtor vocal.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="wrap reveal">
+    <div class="sec-label">Quem ensina</div>
+    <div class="about-grid">
+      <div class="portrait">
+        <span class="big-r">R</span>
+        <span class="pmono">@pedroruivon · Musicista · Produtor vocal</span>
+      </div>
+      <div class="about-copy">
+        <h2>Pedro <em>Ruivón</em>.</h2>
+        <p>Músico, cantor e produtor que faz tudo dentro de casa: do treino de ouvido ao master. Construiu uma audiência empilhando vozes, dissecando a harmonia dos Beatles e provando, vídeo após vídeo, que voz boa é técnica que se aprende.</p>
+        <p>O público dele já chama do jeito certo nos comentários: <strong style="color:var(--cream)">"Arrasou, professor!"</strong> Esse curso é o método por trás do que ele já mostra todo dia.</p>
+        <div class="creds">
+          <span>Canto &amp; Técnica Vocal</span>
+          <span>Arranjo &amp; Harmonia</span>
+          <span>Produção no Ableton</span>
+          <span>Mix &amp; Master</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final" id="lista">
+  <div class="final-glow"></div>
+  <div class="wrap reveal">
+    <div class="sec-label" style="justify-content:center">Turma de estreia</div>
+    <h2>Sua próxima gravação<br>não vai mais <em>te entregar.</em></h2>
+    <p>Entre na lista de espera da primeira turma. Vagas limitadas, acompanhamento de perto e o método completo da voz ao master.</p>
+    <form class="form" onsubmit="return false">
+      <input type="email" placeholder="seu melhor e-mail" aria-label="e-mail">
+      <button class="btn btn-primary" type="submit">Garantir minha vaga →</button>
+    </form>
+    <p class="micro">Sem spam · Você só recebe quando a turma abrir</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap f">
+    <span class="brand"><span class="dot"></span> Da Voz ao Master</span>
+    <span class="mono">Pedro Ruivón · <a href="https://instagram.com/pedroruivon" target="_blank">@pedroruivon</a></span>
+    <span class="mono">Rascunho · feito em minutos</span>
+  </div>
+</footer>
+
+<script>
+  // topbar scroll state
+  const tb=document.getElementById('topbar');
+  addEventListener('scroll',()=>tb.classList.toggle('scrolled',scrollY>40));
+
+  // waveform bars
+  const wave=document.getElementById('wave');
+  for(let i=0;i<90;i++){
+    const s=document.createElement('span');
+    const h=20+Math.abs(Math.sin(i*0.5))*70+Math.random()*15;
+    s.style.setProperty('--h',h+'%');
+    s.style.animationDelay=(i*0.04)+'s';
+    s.style.animationDuration=(1+Math.random()*0.8)+'s';
+    wave.appendChild(s);
+  }
+
+  // voice bars
+  document.querySelectorAll('#voiceStack .vbar').forEach((bar,row)=>{
+    for(let i=0;i<48;i++){
+      const b=document.createElement('i');
+      const base=[0.9,0.7,0.55,0.4][row]||0.5;
+      b.style.height=(14+Math.abs(Math.sin(i*0.4+row))*22*base)+'px';
+      bar.appendChild(b);
+    }
+  });
+
+  // reveal on scroll
+  const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.18});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+  // perfect-pitch sequencer animation
+  const nums=[...document.querySelectorAll('#numbers .num')];
+  let p=0;
+  setInterval(()=>{
+    nums.forEach(n=>n.classList.remove('hit'));
+    nums[p].classList.add('hit');
+    p=(p+1)%nums.length;
+  },650);
+</script>
+</body>
+</html>
